@@ -1,0 +1,25 @@
+SHAYE COUTURE — CLOUDFLARE PAGES MIGRATION PACKAGE
+
+This package keeps the existing published website files and adds a Cloudflare Pages Function for the existing /api/* routes. The Google Apps Script backend is not replaced.
+
+IMPORTANT: Do not change the live domain/DNS until the Cloudflare preview site has been tested. Keep the original Netlify deployment as a backup.
+
+Cloudflare Pages environment variables/secrets to configure (use the EXISTING values from Netlify; do not send them to anyone):
+- SHAYE_APPS_SCRIPT_URL
+- SHAYE_API_SECRET (mark as secret)
+- OWNER_PASSWORD (mark as secret)
+- OWNER_SESSION_SECRET (mark as secret)
+
+The Function is in functions/api/[[path]].js and handles the existing API routes:
+- GET /api/availability
+- POST /api/bookings
+- GET /api/bookings (owner session required)
+- PATCH /api/bookings (owner session required)
+- POST /api/owner-login
+- POST /api/owner-logout
+
+The site should be deployed with Cloudflare Pages Functions enabled. For the safest deployment path, use Wrangler CLI or connect a Git repository; a simple static drag-and-drop upload may not deploy the Functions folder. Configure the four variables under the Pages project's Settings > Variables and Secrets, for both Production and Preview as appropriate.
+
+After deployment, test the preview URL first: homepage, availability calendar, a test booking only after confirming a safe test process, owner login, dashboard listing, and status update. Do not share secret values in chat.
+
+Files included: original index.html and owner/index.html, plus Cloudflare Pages Function. Netlify-specific files are excluded from the deploy root; original Netlify API is retained in migration-reference for backup.
